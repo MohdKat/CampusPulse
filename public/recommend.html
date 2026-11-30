@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recommendations - Campus Pulse</title>
+  <link rel="stylesheet" href="css/recommend.css">
+</head>
+<body>
+
+  <main class="reco">
+    <h1>Find the best place right now</h1>
+
+    <form id="recoForm" class="reco-form">
+      <label>
+        Category
+        <select id="category" name="category">
+          <option value="Study area">Study area</option>
+          <option value="Computer lab">Computer lab</option>
+          <option value="Printer">Printer</option>
+          <option value="Cafeteria">Cafeteria</option>
+        </select>
+      </label>
+
+      <label>
+        Building
+        <select id="building" name="building">
+          <option value="Any">Any building</option>
+          <option value="Jafet">Jafet</option>
+          <option value="Nicely">Nicely</option>
+          <option value="Bechtel">Bechtel</option>
+          <option value="West Hall">West Hall</option>
+          <option value="College Hall">College Hall</option>
+          <option value="Van Dyck">Van Dyck</option>
+          <option value="Fisk">Fisk</option>
+        </select>
+      </label>
+
+      <label>I want<select id="preference" name="preference"></select></label>
+
+      <button type="submit">Recommend</button>
+    </form>
+
+    <p id="recoStatus" class="reco-status" role="status"></p>
+    <ol id="recoResults" class="reco-results"></ol>
+
+    <p class="reco-help">
+      How we rank: score = match with what you want × how sure we are × how recent the reports are.
+      Places with no recent reports are "Unknown" and always come last.
+    </p>
+  </main>
+
+  <script src="js/recommend.js"></script>
+</body>
+</html>
