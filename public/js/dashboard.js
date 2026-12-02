@@ -18,6 +18,13 @@ window.onload = function () {
     }
   });
 
+  if (window.BroadcastChannel) {
+    var channel = new BroadcastChannel("campus-pulse");
+    channel.onmessage = function () {
+      loadDashboard();
+    };
+  }
+
   window.addEventListener("resize", function () {
     if (lastData !== null) {
       drawStatusChart(canvas, lastData.statusMix);

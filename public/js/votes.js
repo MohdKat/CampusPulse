@@ -23,10 +23,10 @@ function setupVoteButtons(slot, info) {
   showCounts(confirmBtn, disputeBtn, info);
 
   confirmBtn.addEventListener("click", function () {
-    sendVote(info, "confirm", confirmBtn, disputeBtn, message);
+    sendVote(slot, info, "confirm", confirmBtn, disputeBtn, message);
   });
   disputeBtn.addEventListener("click", function () {
-    sendVote(info, "dispute", confirmBtn, disputeBtn, message);
+    sendVote(slot, info, "dispute", confirmBtn, disputeBtn, message);
   });
 }
 
@@ -37,7 +37,7 @@ function showCounts(confirmBtn, disputeBtn, info) {
   disputeBtn.setAttribute("aria-pressed", info.myVote === "dispute");
 }
 
-function sendVote(info, type, confirmBtn, disputeBtn, message) {
+function sendVote(slot, info, type, confirmBtn, disputeBtn, message) {
   message.textContent = "";
   message.className = "vote-msg";
 
@@ -71,6 +71,7 @@ function sendVote(info, type, confirmBtn, disputeBtn, message) {
       info.disputes = data.disputes;
       info.myVote = data.myVote;
       showCounts(confirmBtn, disputeBtn, info);
+      announceChange(slot, data);
     })
     .catch(function (error) {
       message.textContent = error.message;
@@ -80,6 +81,13 @@ function sendVote(info, type, confirmBtn, disputeBtn, message) {
       confirmBtn.disabled = false;
       disputeBtn.disabled = false;
     });
+}
+
+function announceChange(slot, data) {
+  slot.dispatchEvent(new CustomEvent("vote-changed", { bubbles: true, detail: data }));
+  if (window.BroadcastChannel) {
+    new BroadcastChannel("campus-pulse").postMessage("vote-changed");
+  }
 }
 
 function fakeServerVote(info, type) {
