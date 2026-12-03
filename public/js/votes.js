@@ -1,4 +1,4 @@
-var VOTES_USE_MOCK = true;
+var VOTES_USE_MOCK = false;
 
 function setupVoteButtons(slot, info) {
   slot.textContent = "";
