@@ -4,7 +4,7 @@ Campus Pulse is a website where AUB students report how campus places are **righ
 
 CMPS 278 (Web Programming & Design) group project.
 
-- **Live site:** TODO (add the online URL)
+- **Live site:** https://YOUR-APP.up.railway.app
 - **Demo video:** TODO (add the video link)
 - **GitHub:** https://github.com/MohdKat/CampusPulse
 
@@ -19,13 +19,13 @@ CMPS 278 (Web Programming & Design) group project.
 - **Dashboard:** live counts, the best places and the places to avoid right now, and a chart of the status mix per category, drawn by hand on a `<canvas>`. It refreshes every 30 seconds, and right away after a vote or a new report.
 - **Recommendations:** the user picks a category, a building and a preference. Each place gets `score = match x confidence x freshness`, with a short explanation. Unknown places score 0 and always come last.
 - **Admin:** hide reports, add, edit or deactivate places. Admin rights are checked on the server, and a normal user gets 403.
-- **Campus map:** TODO (Attar: one line on how the map works)
+- **Campus map:** a schematic map of the buildings, each coloured by the status mix of its resources. Clicking a building opens the directory filtered to that building.
 
 ## Tech
 
 - **Front end:** HTML5, CSS3 and plain JavaScript (DOM + Fetch). No frameworks and no Bootstrap.
 - **Back end:** Node.js with Express.
-- **Database:** MySQL 8 (Amazon RDS online), with the `mysql2` driver and `express-mysql-session`.
+- **Database:** MySQL 8 (hosted on Railway for the online version), with the `mysql2` driver and `express-mysql-session`.
 
 ## Run it on your computer
 
@@ -37,6 +37,7 @@ You need **Node.js** (18 or newer) and **MySQL 8**.
    ```
 2. Copy `.env.example` to `.env`. Fill in your MySQL user and password, and a long random `SESSION_SECRET` (the server won't start without one).
    - For MySQL over TLS (Amazon RDS), set `DB_SSL_CA` to the CA bundle path.
+   - If the hosted MySQL has no TLS and uses MySQL 8 sign-in (Railway), set `DB_ALLOW_PUBLIC_KEY=true`.
    - If the host has a different proxy setup, set `TRUST_PROXY` (the default in production is one proxy hop).
 3. Create the database and load the demo data:
    ```
@@ -93,7 +94,7 @@ checks/             HTTP + MySQL integration test
 
 | Member | Part |
 |---|---|
-| Mohamad Katergi | Database and demo data, server setup, status engine, report submission, resource details page |
+| Mohamad Katergi | Database and demo data, server setup, status engine, report submission, resource details page, deployment (Railway), merge and integration |
 | Ali Zein | Accounts (sign up / sign in), resource directory, layout and responsive design |
 | Ahmad Al Hariri | Confirm / dispute votes, dashboard and chart, recommendation engine |
-| Mohamad Attar | Admin functions, campus map, deployment |
+| Mohamad Attar | Admin functions, campus map, acceptance checklist |
