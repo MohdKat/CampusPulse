@@ -46,8 +46,9 @@ router.get('/resources/:id/conditions', async (req, res, next) => {
 router.post('/resources/:id/reports', requireAuth, async (req, res, next) => {
     const resourceId = parseId(req.params.id);
     const userId = req.session.userId;
-    const condition = req.body.condition;
-    let comment = req.body.comment;
+    const body = req.body || {};
+    const condition = body.condition;
+    let comment = body.comment;
 
     // 1. Check the input itself.
     if (resourceId === null) {
