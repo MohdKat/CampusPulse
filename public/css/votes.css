@@ -1,0 +1,46 @@
+.vote-slot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.vote-btn {
+  padding: 6px 12px;
+  font-size: 14px;
+  border: 1px solid #cccccc;
+  border-radius: 16px;
+  background: #ffffff;
+  color: #191919;
+  cursor: pointer;
+}
+
+.vote-btn:hover {
+  background: #f3f3f3;
+}
+
+.vote-btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.vote-btn.confirm[aria-pressed="true"] {
+  background: #e3f6e6;
+  border-color: #0aac23;
+  font-weight: bold;
+}
+
+.vote-btn.dispute[aria-pressed="true"] {
+  background: #fbe5e5;
+  border-color: #dc3c3d;
+  font-weight: bold;
+}
+
+.vote-msg {
+  font-size: 13px;
+}
+
+.vote-msg.error {
+  color: #b00020;
+}

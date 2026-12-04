@@ -1,0 +1,106 @@
+.reco {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 16px;
+  font-family: Arial, sans-serif;
+  color: #191919;
+}
+
+.reco-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: flex-end;
+  padding: 14px;
+  border: 1px solid #e5e5e5;
+  border-radius: 8px;
+}
+
+.reco-form label {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 160px;
+  font-size: 13px;
+  color: #666666;
+  gap: 4px;
+}
+
+.reco-form select {
+  padding: 8px;
+  font-size: 15px;
+  border: 1px solid #cccccc;
+  border-radius: 6px;
+}
+
+.reco-form button {
+  padding: 9px 18px;
+  font-size: 15px;
+  border: none;
+  border-radius: 6px;
+  background: #257de0;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.reco-form button:hover {
+  background: #1b63b5;
+}
+
+.reco-status {
+  color: #666666;
+  font-size: 14px;
+}
+
+.reco-status.error {
+  color: #b00020;
+}
+
+.reco-results {
+  padding-left: 22px;
+}
+
+.reco-item {
+  padding: 12px 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.reco-item.unknown {
+  color: #888888;
+}
+
+.reco-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.reco-name {
+  font-weight: bold;
+}
+
+.reco-score {
+  font-weight: bold;
+}
+
+.score-bar {
+  height: 6px;
+  margin: 6px 0;
+  border-radius: 3px;
+  background: #eeeeee;
+}
+
+.score-fill {
+  height: 6px;
+  border-radius: 3px;
+  background: #257de0;
+}
+
+.reco-why {
+  margin: 0;
+  font-size: 14px;
+}
+
+.reco-help {
+  font-size: 13px;
+  color: #666666;
+}

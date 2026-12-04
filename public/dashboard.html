@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Campus Pulse</title>
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+
+  <main class="dashboard">
+    <h1>Campus dashboard</h1>
+    <p id="dashStatus" class="dash-status" role="status">Loading...</p>
+
+    <section class="tiles">
+      <div class="tile">
+        <span class="tile-label">Active resources</span>
+        <span class="tile-value" id="tileResources">-</span>
+      </div>
+      <div class="tile">
+        <span class="tile-label">Active reports (last 2 h)</span>
+        <span class="tile-value" id="tileReports">-</span>
+      </div>
+      <div class="tile">
+        <span class="tile-label">Recently observed</span>
+        <span class="tile-value" id="tileRecent">-</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Status mix per category</h2>
+      <div class="legend">
+        <span><i class="swatch favorable"></i>Favorable</span>
+        <span><i class="swatch neutral"></i>Neutral</span>
+        <span><i class="swatch unfavorable"></i>Unfavorable</span>
+        <span><i class="swatch unknown"></i>Unknown</span>
+      </div>
+      <div class="chart-box">
+        <canvas id="statusChart" aria-label="Bar chart of resource status per category" role="img"></canvas>
+        <div id="chartTooltip" class="chart-tooltip" hidden></div>
+      </div>
+      <details>
+        <summary>Show the chart data as a table</summary>
+        <table id="mixTable">
+          <thead>
+            <tr><th>Category</th><th>Favorable</th><th>Neutral</th><th>Unfavorable</th><th>Unknown</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </details>
+    </section>
+
+    <section class="lists">
+      <div class="card">
+        <h2>Best right now</h2>
+        <ul id="favorableList" class="res-list"></ul>
+      </div>
+      <div class="card">
+        <h2>Avoid right now</h2>
+        <ul id="unfavorableList" class="res-list"></ul>
+      </div>
+      <div class="card">
+        <h2>Recently observed</h2>
+        <ul id="recentList" class="res-list"></ul>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/chart.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

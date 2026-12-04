@@ -1,0 +1,5 @@
+[
+  { "reportId": 101, "author": "Sara", "condition": "Quiet", "comment": "Almost empty on the 2nd floor.", "minutesAgo": 5, "confirms": 2, "disputes": 0, "myVote": null, "isMine": false },
+  { "reportId": 102, "author": "Omar", "condition": "Crowded", "comment": "", "minutesAgo": 40, "confirms": 0, "disputes": 1, "myVote": "dispute", "isMine": false },
+  { "reportId": 103, "author": "You", "condition": "Moderate", "comment": "Some free tables near the windows.", "minutesAgo": 80, "confirms": 1, "disputes": 0, "myVote": null, "isMine": true }
+]
