@@ -37,9 +37,19 @@
   cursor: pointer;
 }
 
+.report-option {
+  position: relative;
+}
+
 .report-option input {
   position: absolute;
   opacity: 0;
+  width: 1px;
+  height: 1px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  pointer-events: none;
 }
 
 .report-option input:checked + label {
