@@ -67,7 +67,7 @@ function computeStatus(reports, now) {
         confidence: round2(winner.weight / totalWeight),
         activeReports,
         lastReportAt,
-        breakdown: ranked.map(c => ({ condition: c.label, weight: round2(c.weight) }))
+        breakdown: ranked.map(c => ({ condition: c.label, weight: Math.round(c.weight * 1000) / 1000 }))
     };
 }
 

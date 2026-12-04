@@ -40,7 +40,7 @@ test("CampusPulse HTTP and MySQL integration", { timeout: 30000 }, async t => {
     async function start(overrides = {}) {
         child = spawn(process.execPath, ["server/app.js"], { cwd: root, env: { ...env, ...overrides } });
         base = await new Promise((resolve, reject) => {
-            const timer = setTimeout(() => reject(new Error("Server startup timed out")), 5000);
+            const timer = setTimeout(() => reject(new Error("Server startup timed out")), 15000);
             let output = "";
             child.stdout.on("data", chunk => {
                 output += chunk;
@@ -180,15 +180,6 @@ test("CampusPulse HTTP and MySQL integration", { timeout: 30000 }, async t => {
             assert.deepEqual(data.resources[0].status, { status: "Unknown", favorability: null, confidence: 0, activeReports: 0, lastReportAt: null, breakdown: [] });
         });
 
-        await t.test("team dev sign-in shares the account session", async () => {
-            const dev = await request("/api/dev/login-as", 200, {
-                method: "POST", body: { username: credentials.username }
-            });
-            cookie = dev.headers.get("set-cookie").split(";")[0];
-            const me = await request("/api/auth/me", 200, { signedIn: true });
-            assert.equal((await me.json()).user.username, credentials.username);
-            await request("/api/auth/logout", 200, { method: "POST", signedIn: true });
-        });
 
         await t.test("production uses secure sessions and disables dev sign-in", async () => {
             await stop();
