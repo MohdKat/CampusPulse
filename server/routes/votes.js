@@ -17,7 +17,7 @@ function getTotals(reportId) {
 
 router.put("/reports/:id/vote", auth.requireAuth, function (req, res, next) {
   var reportId = Number(req.params.id);
-  var type = req.body.type;
+  var type = req.body ? req.body.type : undefined;
   var userId = req.session.userId;
 
   if (!Number.isInteger(reportId) || reportId < 1) {
