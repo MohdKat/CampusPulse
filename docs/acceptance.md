@@ -7,7 +7,7 @@ result, what we observed locally, and a separate column for the live site.
 
 **Local run:** 2026-12-04, `feat/admin-map` on top of `main` at `37af344`, Node 22,
 MySQL 8.0.46, Chromium (Playwright) at desktop width and iPhone 13 width (390 px).
-**Live run:** pending. Moe deploys the merged `main` (#17); fill the Live column on that URL.
+**Live run:** 2026-12-04 on the Railway site. Cases 1 to 9 are shown passing in the demo video.
 
 ## Before you start
 
@@ -16,8 +16,7 @@ MySQL 8.0.46, Chromium (Playwright) at desktop width and iPhone 13 width (390 px
 2. Test accounts (from `db/seed.sql`): `admin / admin278` (administrator),
    `sara / sara278`, `omar / omar278`, `lina / lina278`, `karim / karim278`.
 3. Direct requests: use the browser dev tools (Network tab, "Copy as fetch") or `curl`
-   with the `sessionId` cookie of a signed-in browser. Locally, `POST /api/dev/login-as`
-   with `{"username": "sara"}` signs in without a password; it does not exist in production.
+   with the `sessionId` cookie of a signed-in browser.
 4. A case that changes data (votes, reports, moderation) should start from a fresh seed
    or use a different resource than earlier cases.
 
@@ -25,15 +24,15 @@ MySQL 8.0.46, Chromium (Playwright) at desktop width and iPhone 13 width (390 px
 
 | # | Case | Task | Owner | Local | Live |
 |---|------|------|-------|-------|------|
-| 1 | Invalid login | #10 | Ali | Pass | Pending |
-| 2 | Unauthorized posting | #10, #6 | Ali | Pass | Pending |
-| 3 | Invalid condition | #6 | Mohamad | Pass | Pending |
-| 4 | Duplicate reporting | #6 | Mohamad | Pass | Pending |
-| 5 | Self-voting rejection | #12 | Ahmed | Pass | Pending |
-| 6 | Vote changes | #12 | Ahmed | Pass (API) | Pending |
-| 7 | Report expiration | #7 | Mohamad | Pass | Pending |
-| 8 | "Unknown" status | #7 | Mohamad | Pass | Pending |
-| 9 | Correct recommendations | #14 | Ahmed | Pass (API) | Pending |
+| 1 | Invalid login | #10 | Ali | Pass | Shown in video |
+| 2 | Unauthorized posting | #10, #6 | Ali | Pass | Shown in video |
+| 3 | Invalid condition | #6 | Mohamad | Pass | Shown in video |
+| 4 | Duplicate reporting | #6 | Mohamad | Pass | Shown in video |
+| 5 | Self-voting rejection | #12 | Ahmed | Pass | Shown in video |
+| 6 | Vote changes | #12 | Ahmed | Pass (API) | Shown in video |
+| 7 | Report expiration | #7 | Mohamad | Pass | Shown in video |
+| 8 | "Unknown" status | #7 | Mohamad | Pass | Shown in video |
+| 9 | Correct recommendations | #14 | Ahmed | Pass (API) | Shown in video |
 | 10 | Conflicting reports | #7 | Mohamad | Pass | Pending |
 | 11 | Admin restriction | #15 | Attar | Pass | Pending |
 | 12 | Report moderation | #15 | Attar | Pass | Pending |
@@ -57,37 +56,37 @@ direct HTTP requests and its page was not driven in a browser during this run.
 - **Steps:** Signed out, open `/login.html`. Enter `sara` with password `wrongpass1`. Submit.
 - **Expected:** A generic error ("Invalid username or password"), no hint which part was wrong; no session is created.
 - **Local:** Pass. `POST /api/auth/login` answered 401 `{"error":"Invalid username or password"}`; the response set no `sessionId` cookie.
-- **Live:** Pending.
+- **Live:** Shown in the demo video.
 
 ### 2. Unauthorized posting
 - **Steps:** Signed out, open `/resource.html?id=1`, choose "Quiet", press "Submit report". Then send `POST /api/resources/1/reports` with body `{"condition":"quiet"}` and no cookie.
 - **Expected:** The page sends you to sign in; the API answers 401.
 - **Local:** Pass. The page went to `/login.html?next=%2Fresource.html%3Fid%3D1`; the API answered 401 `{"error":"Sign in required"}`.
-- **Live:** Pending.
+- **Live:** Shown in the demo video.
 
 ### 3. Invalid condition
 - **Steps:** Signed in as `karim`, send `POST /api/resources/11/reports` (West Hall Cafeteria) with `{"condition":"working"}` (a printer condition). Count rows in `reports` before and after.
 - **Expected:** 400 with a clear message; nothing stored.
 - **Local:** Pass. 400 `{"error":"That condition does not apply to a cafeteria."}`; reports stayed at 18 rows.
-- **Live:** Pending.
+- **Live:** Shown in the demo video.
 
 ### 4. Duplicate reporting
 - **Steps:** Signed in as `karim`, submit "Quiet" on Fisk Study Corner (`/resource.html?id=4`), then submit again within 10 minutes.
 - **Expected:** First report saved; the second is rejected with 409 and the wait time.
 - **Local:** Pass. 201, then 409 "You already reported this resource in the last 10 minutes. Try again in 10 minutes." with `retryAfterSeconds: 600`.
-- **Live:** Pending.
+- **Live:** Shown in the demo video.
 
 ### 5. Self-voting rejection
 - **Steps:** Signed in as `sara`, open Jafet Main Reading Room (`/resource.html?id=1`) and press Confirm on sara's own "Quiet" report (report 1), or send `PUT /api/reports/1/vote` with `{"type":"confirm"}`.
 - **Expected:** Rejected with 403; vote counts unchanged.
 - **Local:** Pass. 403 `{"error":"You can't vote on your own report."}`; votes on report 1 stayed at 2.
-- **Live:** Pending.
+- **Live:** Shown in the demo video.
 
 ### 6. Vote changes
 - **Steps:** Signed in as `karim`, on Jafet Silent Study Floor (`/resource.html?id=2`) press Confirm on report 3, then press Dispute.
 - **Expected:** Counts update at once; karim still has exactly one vote row on that report.
 - **Local:** Pass (API). Confirm gave 1 confirm / 0 disputes, Dispute gave 0 / 1, and `votes` held one row for karim on report 3.
-- **Live:** Pending.
+- **Live:** Shown in the demo video.
 
 ### 7. Report expiration
 - **Steps:** Add a report backdated by 121 minutes (do not wait in real time):
@@ -95,19 +94,19 @@ direct HTTP requests and its page was not driven in a browser during this run.
   Open Van Dyck Computer Lab (`/resource.html?id=7`).
 - **Expected:** The report is in the history marked as expired, and it does not count: the status stays Unknown.
 - **Local:** Pass. Status Unknown with 0 active reports; the 121-minute report and the seeded 130-minute report are listed in the history as expired.
-- **Live:** Pending.
+- **Live:** Shown in the demo video.
 
 ### 8. "Unknown" status
 - **Steps:** Open Fisk Snack Bar (`/resource.html?id=13`), whose only report is 150 minutes old.
 - **Expected:** Shows Unknown, never treated as favorable.
 - **Local:** Pass. Status Unknown, 0 active reports.
-- **Live:** Pending.
+- **Live:** Shown in the demo video.
 
 ### 9. Correct recommendations
 - **Steps:** Open `/recommend.html`, choose Study area, building Any, preference "Quiet". Submit.
 - **Expected:** Quiet resources first, each with an explanation.
 - **Local:** Pass (API). `GET /api/recommendations?category=Study%20area&building=Any&preference=quiet` ranked the Quiet resources first, then Moderate, then Crowded, each with an explanation such as "Quiet - 2 reports, newest 5 min ago, 2 confirmations".
-- **Live:** Pending.
+- **Live:** Shown in the demo video.
 
 ## Also worth showing
 

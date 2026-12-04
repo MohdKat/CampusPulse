@@ -5,7 +5,7 @@ Campus Pulse is a website where AUB students report how campus places are **righ
 CMPS 278 (Web Programming & Design) group project.
 
 - **Live site:** https://campuspulse-production-7d73d16d.up.railway.app/
-- **Demo video:** TODO (add the video link)
+- **Demo video:** PASTE_LINK
 - **GitHub:** https://github.com/MohdKat/CampusPulse
 
 ## Features
