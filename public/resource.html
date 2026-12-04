@@ -1,33 +1,49 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Resource details | CampusPulse</title>
-    <link rel="stylesheet" href="/shared.css">
-    <script type="module" src="/shared.js"></script>
-    <script type="module" src="/directory.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Resource | Campus Pulse</title>
+  <link rel="stylesheet" href="css/resource.css">
+  <link rel="stylesheet" href="css/votes.css">
 </head>
 <body>
-    <a class="skip" href="#content">Skip to content</a>
-    <header class="site-header">
-        <nav aria-label="Main navigation">
-            <a class="brand" href="/directory.html">CampusPulse</a>
-            <div class="nav-links">
-                <a href="/directory.html">Directory</a>
-                <a href="/login.html" data-guest>Sign in</a>
-                <a href="/register.html" data-guest>Register</a>
-                <span data-account hidden></span>
-                <button type="button" data-logout hidden>Sign out</button>
-            </div>
-        </nav>
-        <p class="feedback" data-nav-feedback role="status" hidden></p>
-    </header>
-    <main id="content">
-        <p><a href="/directory.html">Back to directory</a></p>
-        <h1>Resource details</h1>
-        <p class="feedback" role="status" id="directory-feedback"></p>
-        <section id="resource" aria-label="Resource details"></section>
-    </main>
+  <main class="resource-page">
+    <p><a href="index.html">&larr; All resources</a></p>
+    <h1 id="resourceName">Loading…</h1>
+    <p id="resourceMeta" class="resource-meta"></p>
+
+    <div id="resourceBody" hidden>
+      <section class="card status-card" id="statusCard" aria-labelledby="statusHeading" aria-live="polite">
+        <h2 id="statusHeading">Right now</h2>
+        <p id="statusLabel" class="status-label"></p>
+        <p id="statusSummary" class="status-summary"></p>
+        <div id="statusBreakdown" class="status-breakdown"></div>
+      </section>
+
+      <section class="card" aria-labelledby="aboutHeading">
+        <h2 id="aboutHeading">About</h2>
+        <p id="resourceDescription"></p>
+        <dl id="resourceFacts" class="resource-facts"></dl>
+      </section>
+
+      <section class="card" aria-labelledby="reportHeading">
+        <h2 id="reportHeading">Report what you see</h2>
+        <div id="reportFormSlot"></div>
+      </section>
+
+      <section class="card" aria-labelledby="historyHeading">
+        <h2 id="historyHeading">Latest reports</h2>
+        <p class="history-note">Reports older than 2 hours stay here but no longer count toward the status.</p>
+        <ol id="historyList" class="history-list"></ol>
+      </section>
+    </div>
+
+    <p id="pageMessage" class="page-message"></p>
+  </main>
+
+  <script src="js/votes.js"></script>
+  <script src="js/report-form.js"></script>
+  <script src="js/resource.js"></script>
 </body>
 </html>
