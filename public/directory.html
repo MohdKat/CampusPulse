@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Resource directory | CampusPulse</title>
+    <link rel="stylesheet" href="/shared.css">
+    <script type="module" src="/shared.js"></script>
+    <script type="module" src="/directory.js"></script>
+</head>
+<body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="site-header">
+        <nav aria-label="Main navigation">
+            <a class="brand" href="/directory.html">CampusPulse</a>
+            <div class="nav-links">
+                <a href="/directory.html">Directory</a>
+                <a href="/login.html" data-guest>Sign in</a>
+                <a href="/register.html" data-guest>Register</a>
+                <span data-account hidden></span>
+                <button type="button" data-logout hidden>Sign out</button>
+            </div>
+        </nav>
+        <p class="feedback" data-nav-feedback role="status" hidden></p>
+    </header>
+    <main id="content">
+        <h1>Resource directory</h1>
+        <form class="filters panel" id="filters">
+            <label>Search <input name="q" type="search" maxlength="150" placeholder="Resource name or description"></label>
+            <label>Category <select name="category"><option value="">All categories</option></select></label>
+            <label>Building <select name="building"><option value="">All buildings</option></select></label>
+            <button>Apply filters</button>
+        </form>
+        <p class="feedback" role="status" id="directory-feedback"></p>
+        <section class="resource-grid" aria-label="Resources" id="resources"></section>
+    </main>
+</body>
+</html>
