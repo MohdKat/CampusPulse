@@ -1,4 +1,4 @@
-var USE_MOCK = true;
+var USE_MOCK = false;
 var DASHBOARD_URL = USE_MOCK ? "mock/dashboard.json" : "/api/dashboard";
 var REFRESH_EVERY_MS = 30000;
 
