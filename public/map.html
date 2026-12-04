@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Campus map | CampusPulse</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="/css/map.css">
+    <script type="module" src="/js/ui.js"></script>
+    <script type="module" src="/js/map.js"></script>
+</head>
+<body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="site-header"></header>
+    <main id="content" class="map-page">
+        <h1>Campus map</h1>
+        <p>Select a building to see its resources in the directory. Colors show the current status mix.</p>
+        <p class="feedback" role="status" id="map-feedback" hidden></p>
+
+        <ul class="map-legend" aria-label="Legend">
+            <li><i data-tone="good"></i>Mostly favorable</li>
+            <li><i data-tone="neutral"></i>Mixed or neutral</li>
+            <li><i data-tone="poor"></i>Mostly unfavorable</li>
+            <li><i data-tone="unknown"></i>No recent reports</li>
+        </ul>
+
+        <div class="panel map-frame">
+            <!--
+              Schematic of the AUB campus in the official map's printed orientation,
+              Bliss Street along the bottom. Not to scale. viewBox units, so it scales
+              to any width. Tab order follows the order of the <a> elements below.
+              data-building must stay exactly equal to the name in the buildings table.
+            -->
+            <svg id="campus-map" viewBox="0 0 610 520" role="group" aria-labelledby="map-title map-desc">
+                <title id="map-title">AUB campus map</title>
+                <desc id="map-desc">Schematic map with five buildings: Bechtel, Jafet, Van Dyck, Fisk and West Hall. Each one links to the directory filtered to that building.</desc>
+
+                <rect class="ground" x="0" y="0" width="610" height="470" rx="14"/>
+                <path class="path" d="M100 430 L100 470 M290 430 L290 470 M320 290 L310 340 M410 255 L430 280 M385 200 L470 140"/>
+                <rect class="street" x="0" y="470" width="610" height="50"/>
+                <text class="street-label" x="305" y="502">Bliss Street</text>
+                <text class="scale-note" x="596" y="26">Schematic · not to scale</text>
+
+                <a class="building" data-building="Bechtel" href="/?building=Bechtel" aria-label="Bechtel">
+                    <rect class="shape" x="420" y="45" width="170" height="95" rx="8"/>
+                    <text class="name" x="505" y="82">Bechtel</text>
+                    <text class="detail" x="505" y="106"></text>
+                    <g class="mix" transform="translate(445 118)"></g>
+                </a>
+                <a class="building" data-building="Jafet" href="/?building=Jafet" aria-label="Jafet">
+                    <rect class="shape" x="240" y="195" width="170" height="95" rx="8"/>
+                    <text class="name" x="325" y="232">Jafet</text>
+                    <text class="detail" x="325" y="256"></text>
+                    <g class="mix" transform="translate(265 268)"></g>
+                </a>
+                <a class="building" data-building="Van Dyck" href="/?building=Van%20Dyck" aria-label="Van Dyck">
+                    <rect class="shape" x="430" y="235" width="170" height="95" rx="8"/>
+                    <text class="name" x="515" y="272">Van Dyck</text>
+                    <text class="detail" x="515" y="296"></text>
+                    <g class="mix" transform="translate(455 308)"></g>
+                </a>
+                <a class="building" data-building="Fisk" href="/?building=Fisk" aria-label="Fisk">
+                    <rect class="shape" x="15" y="340" width="170" height="90" rx="8"/>
+                    <text class="name" x="100" y="377">Fisk</text>
+                    <text class="detail" x="100" y="401"></text>
+                    <g class="mix" transform="translate(40 412)"></g>
+                </a>
+                <a class="building" data-building="West Hall" href="/?building=West%20Hall" aria-label="West Hall">
+                    <rect class="shape" x="205" y="340" width="170" height="90" rx="8"/>
+                    <text class="name" x="290" y="377">West Hall</text>
+                    <text class="detail" x="290" y="401"></text>
+                    <g class="mix" transform="translate(230 412)"></g>
+                </a>
+            </svg>
+        </div>
+
+        <section aria-labelledby="buildings-heading">
+            <h2 id="buildings-heading">All buildings</h2>
+            <div class="table-wrap" tabindex="0" role="region" aria-labelledby="buildings-heading">
+                <table class="building-table">
+                    <thead>
+                        <tr><th scope="col">Building</th><th scope="col">Active resources</th><th scope="col">Favorable</th>
+                            <th scope="col">Neutral</th><th scope="col">Unfavorable</th><th scope="col">Unknown</th></tr>
+                    </thead>
+                    <tbody id="building-rows"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
