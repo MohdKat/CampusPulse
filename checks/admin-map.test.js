@@ -14,7 +14,7 @@ const root = path.resolve(__dirname, "..");
 require("dotenv").config({ path: path.join(root, ".env"), quiet: true });
 
 test("admin functions and campus map API", { timeout: 60000 }, async t => {
-    const database = `campus_admin_${randomBytes(8).toString("hex")}`;
+    const database = `campus_check_admin_${randomBytes(8).toString("hex")}`;
     const connection = await mysql.createConnection({
         host: process.env.DB_HOST || "localhost",
         port: Number(process.env.DB_PORT || 3306),
@@ -71,8 +71,8 @@ test("admin functions and campus map API", { timeout: 60000 }, async t => {
     }
 
     async function signIn(username) {
-        const response = await fetch(base + "/api/dev/login-as", {
-            method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ username })
+        const response = await fetch(base + "/api/auth/login", {
+            method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ username, password: username + "278" })
         });
         assert.equal(response.status, 200);
         cookies[username] = response.headers.get("set-cookie").split(";")[0];
