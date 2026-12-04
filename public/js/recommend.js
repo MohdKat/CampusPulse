@@ -1,5 +1,3 @@
-var USE_MOCK = false;
-
 var PREFERENCES = {
   "Study area":   [ { value: "quiet", label: "A quiet place" }, { value: "seats", label: "Free seats" } ],
   "Computer lab": [ { value: "machines", label: "Free computers" } ],
@@ -39,14 +37,9 @@ function loadRecommendations() {
   var building = document.getElementById("building").value;
   var preference = document.getElementById("preference").value;
 
-  var url;
-  if (USE_MOCK) {
-    url = "mock/recommendations.json";
-  } else {
-    url = "/api/recommendations?category=" + encodeURIComponent(category) +
-          "&building=" + encodeURIComponent(building) +
-          "&preference=" + encodeURIComponent(preference);
-  }
+  var url = "/api/recommendations?category=" + encodeURIComponent(category) +
+    "&building=" + encodeURIComponent(building) +
+    "&preference=" + encodeURIComponent(preference);
 
   setStatus("Looking...", false);
 

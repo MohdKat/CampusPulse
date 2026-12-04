@@ -1,5 +1,4 @@
-var USE_MOCK = false;
-var DASHBOARD_URL = USE_MOCK ? "mock/dashboard.json" : "/api/dashboard";
+var DASHBOARD_URL = "/api/dashboard";
 var REFRESH_EVERY_MS = 30000;
 
 var STATUS_COLORS = { 1: "#0aac23", 0: "#fbb315", "-1": "#dc3c3d" };
