@@ -14,7 +14,9 @@ const pool = mysql.createPool({
     // computer's time zone. The app always passes JavaScript Date objects.
     timezone: 'Z',
     // Amazon RDS: connect over TLS using Amazon's certificate bundle (see .env.example).
-    ssl: process.env.DB_SSL_CA ? { ca: fs.readFileSync(process.env.DB_SSL_CA) } : undefined
+    ssl: process.env.DB_SSL_CA ? { ca: fs.readFileSync(process.env.DB_SSL_CA) } : undefined,
+    // Railway's private network has no TLS: let MySQL 8 send its RSA key there (opt-in).
+    allowPublicKeyRetrieval: process.env.DB_ALLOW_PUBLIC_KEY === 'true'
 });
 
 // Make NOW() and CURRENT_TIMESTAMP use UTC as well, so a window such as

@@ -16,6 +16,7 @@ const mysql = require('mysql2/promise');
         user: process.env.DB_USER || 'root',
         password: process.env.DB_PASSWORD || '',
         ssl: process.env.DB_SSL_CA ? { ca: fs.readFileSync(process.env.DB_SSL_CA) } : undefined,
+        allowPublicKeyRetrieval: process.env.DB_ALLOW_PUBLIC_KEY === 'true',
         multipleStatements: true // only this setup script runs several statements at once
     });
     await connection.query("SET time_zone = '+00:00'");
