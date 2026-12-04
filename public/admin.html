@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Admin | CampusPulse</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="/css/admin.css">
+    <script type="module" src="/js/ui.js"></script>
+    <script type="module" src="/js/admin.js"></script>
+</head>
+<body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="site-header"></header>
+    <main id="content" class="admin">
+        <h1>Admin</h1>
+        <p class="feedback" role="status" id="admin-feedback" hidden></p>
+
+        <div id="admin-tools" hidden>
+            <section class="panel" aria-labelledby="form-heading">
+                <h2 id="form-heading">Add a resource</h2>
+                <form id="resource-form" class="admin-form" novalidate>
+                    <input type="hidden" name="id">
+                    <label>Name <input name="name" required minlength="3" maxlength="60"></label>
+                    <label>Category
+                        <select name="category" required>
+                            <option value="">Choose a category</option>
+                            <option>Study area</option>
+                            <option>Computer lab</option>
+                            <option>Printer</option>
+                            <option>Cafeteria</option>
+                        </select>
+                    </label>
+                    <label>Building
+                        <select name="building" required>
+                            <option value="">Choose a building</option>
+                        </select>
+                    </label>
+                    <label>Capacity <input name="capacity" type="number" min="0" max="65535" step="1" inputmode="numeric" placeholder="Optional"></label>
+                    <label class="wide">Description <textarea name="description" maxlength="300" rows="2"></textarea></label>
+                    <label class="wide">Features <input name="features" maxlength="200" placeholder="Outlets, Wi-Fi, Whiteboard"></label>
+                    <div class="form-actions wide">
+                        <button type="submit" id="save-button">Add resource</button>
+                        <button type="button" class="secondary" id="cancel-edit" hidden>Cancel editing</button>
+                    </div>
+                    <p class="feedback wide" role="status" id="form-feedback" hidden></p>
+                </form>
+            </section>
+
+            <section aria-labelledby="resources-heading">
+                <h2 id="resources-heading">Resources</h2>
+                <div class="table-wrap" tabindex="0" role="region" aria-labelledby="resources-heading">
+                    <table class="admin-table">
+                        <thead>
+                            <tr><th scope="col">Name</th><th scope="col">Category</th><th scope="col">Building</th>
+                                <th scope="col">Status</th><th scope="col">State</th><th scope="col">Actions</th></tr>
+                        </thead>
+                        <tbody id="resource-rows"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section aria-labelledby="reports-heading">
+                <h2 id="reports-heading">Recent reports</h2>
+                <p class="hint">Hidden reports stay in the database but no longer count toward a resource's status.</p>
+                <div class="table-wrap" tabindex="0" role="region" aria-labelledby="reports-heading">
+                    <table class="admin-table">
+                        <thead>
+                            <tr><th scope="col">When</th><th scope="col">Resource</th><th scope="col">Report</th>
+                                <th scope="col">Comment</th><th scope="col">By</th><th scope="col">State</th><th scope="col">Moderation</th></tr>
+                        </thead>
+                        <tbody id="report-rows"></tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </main>
+</body>
+</html>
