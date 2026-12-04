@@ -1,4 +1,4 @@
-var USE_MOCK = true;
+var USE_MOCK = false;
 
 var PREFERENCES = {
   "Study area":   [ { value: "quiet", label: "A quiet place" }, { value: "seats", label: "Free seats" } ],
