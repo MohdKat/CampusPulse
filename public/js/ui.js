@@ -76,7 +76,7 @@ async function initializeNavigation() {
     try {
         const user = await currentUser;
         if (user) {
-            account.textContent = user.name;
+            account.textContent = user.username;
             account.hidden = false;
             logout.hidden = false;
             header.querySelector("[data-admin]").hidden = user.role !== "admin";

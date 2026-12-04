@@ -13,12 +13,12 @@ const dummyHash = bcrypt.hashSync(randomBytes(32).toString("hex"), cost);
 const deriveKey = promisify(scrypt);
 
 function credentials(body, minimumPasswordLength) {
-    const email = readText(body?.email, "email", { max: 254 }).toLowerCase();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new HttpError(400, "Invalid email");
+    const username = readText(body?.username, "username", { max: 30 });
+    if (!/^[A-Za-z0-9_]+$/.test(username)) throw new HttpError(400, "Invalid username");
     const password = readText(body?.password, "password", {
         min: minimumPasswordLength, max: 128, trim: false
     });
-    return { email, password };
+    return { username, password };
 }
 
 async function matchesPassword(password, hash) {
@@ -37,35 +37,35 @@ router.use((req, res, next) => {
 });
 
 router.post("/register", async (req, res) => {
-    const { email, password } = credentials(req.body, 8);
-    const name = readText(req.body?.name, "name", { max: 100 });
+    const { username, password } = credentials(req.body, 8);
     if (Buffer.byteLength(password, "utf8") > 72) throw new HttpError(400, "Password exceeds 72 bytes");
     const hash = await bcrypt.hash(password, cost);
     try {
         const [result] = await pool.execute(
-            "INSERT INTO users (name, email, password_hash, role) VALUES (?, ?, ?, 'user')",
-            [name, email, hash]
+            "INSERT INTO users (username, password_hash, role) VALUES (?, ?, 'user')",
+            [username, hash]
         );
-        res.status(201).json({ user: { id: result.insertId, name, email, role: "user" } });
+        res.status(201).json({ user: { id: result.insertId, username, role: "user" } });
     } catch (err) {
-        if (err.code === "ER_DUP_ENTRY") throw new HttpError(409, "Email already registered");
+        if (err.code === "ER_DUP_ENTRY") throw new HttpError(409, "Username already registered");
         throw err;
     }
 });
 
 router.post("/login", async (req, res) => {
-    const { email, password } = credentials(req.body, 1);
+    const { username, password } = credentials(req.body, 1);
     const [[row]] = await pool.execute(
-        "SELECT id, name, email, role, password_hash FROM users WHERE email = ?",
-        [email]
+        "SELECT id, username, role, password_hash FROM users WHERE username = ?",
+        [username]
     );
     const { password_hash: hash = dummyHash, ...user } = row || {};
     if (!await matchesPassword(password, hash) || !row) {
-        throw new HttpError(401, "Invalid email or password");
+        throw new HttpError(401, "Invalid username or password");
     }
 
     await new Promise((resolve, reject) => req.session.regenerate(err => err ? reject(err) : resolve()));
     req.session.userId = user.id;
+    req.session.username = user.username;
     req.session.role = user.role;
     await new Promise((resolve, reject) => req.session.save(err => err ? reject(err) : resolve()));
     res.json({ user });
@@ -73,7 +73,7 @@ router.post("/login", async (req, res) => {
 
 router.post("/logout", requireAuth, async (req, res) => {
     await new Promise((resolve, reject) => req.session.destroy(err => err ? reject(err) : resolve()));
-    res.clearCookie("campus.sid");
+    res.clearCookie("sessionId");
     res.json({ ok: true });
 });
 

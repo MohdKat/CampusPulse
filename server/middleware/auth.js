@@ -2,9 +2,9 @@ const pool = require("../db");
 const { HttpError } = require("./errors");
 
 async function loadUser(req, res, next) {
-    if (req.session.userId && !res.locals.user) {
+    if (req.session?.userId && !res.locals.user) {
         const [[user]] = await pool.execute(
-            "SELECT id, name, email, role FROM users WHERE id = ?",
+            "SELECT id, username, role FROM users WHERE id = ?",
             [req.session.userId]
         );
         res.locals.user = user;

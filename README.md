@@ -1,9 +1,11 @@
 # CampusPulse
 
-Run `npm ci`, then copy `.env.example` to `.env`. Fill in your local MySQL connection and a stable, randomly generated session secret. The app creates the session table on startup. For production behind an HTTPS proxy, set `TRUST_PROXY` to the proxy?s trusted IP address or CIDR.
+1. Run `npm ci`, copy `.env.example` to `.env`, and enter your MySQL settings and a stable, randomly generated session secret.
+2. Run `npm run db:init` to create the shared `campus_pulse` schema, including its sessions table. For a disposable database, `npm run db:init -- seed` also loads the demo accounts and resources. Seeding replaces existing accounts, resources, reports, votes, and sessions.
+3. Run `npm start` and open `http://localhost:3000/`. Sign in or register with a username.
 
-Until the shared schema is available, create a dedicated local MySQL database, select it, and apply `local-schema.sql`. Set `DB_NAME` to that database and run `npm start`. Open `http://localhost:3000/` to browse resources or sign in.
+Set `DB_SSL_CA` to the CA bundle path for MySQL over TLS. Set `TRUST_PROXY` to the trusted proxy IP addresses or CIDRs if deployment differs from the production default of one proxy hop.
 
-Run `npm test` to check the HTTP endpoints against local MySQL. The checks use the configured database account, which needs permission to create and drop a temporary database. The checks seed and remove their own database.
+Run `npm test` to exercise the HTTP endpoints against the shared schema in a temporary MySQL database. The configured database account needs permission to create and drop that temporary database.
 
-The local schema is a development fixture pending the shared SQL. The directory uses `server/services/estimate.js` when available and otherwise displays Unknown. The server discovers the teammate route modules when their branches land. Add `data-auth-required` to the Submit report link to send signed-out visitors through sign-in and back to the report link, including its anchor.
+The server mounts teammate router modules as they land. The directory uses `server/services/estimate.js`, which currently supplies the baseline Unknown status. The resource cards open the teammate details page at `/resource.html?id=N`. A protected report link can use `data-auth-required` to send signed-out visitors through sign-in and back to the link.
