@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Resource details | CampusPulse</title>
+    <link rel="stylesheet" href="/shared.css">
+    <script type="module" src="/shared.js"></script>
+    <script type="module" src="/directory.js"></script>
+</head>
+<body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="site-header">
+        <nav aria-label="Main navigation">
+            <a class="brand" href="/directory.html">CampusPulse</a>
+            <div class="nav-links">
+                <a href="/directory.html">Directory</a>
+                <a href="/login.html" data-guest>Sign in</a>
+                <a href="/register.html" data-guest>Register</a>
+                <span data-account hidden></span>
+                <button type="button" data-logout hidden>Sign out</button>
+            </div>
+        </nav>
+        <p class="feedback" data-nav-feedback role="status" hidden></p>
+    </header>
+    <main id="content">
+        <p><a href="/directory.html">Back to directory</a></p>
+        <h1>Resource details</h1>
+        <p class="feedback" role="status" id="directory-feedback"></p>
+        <section id="resource" aria-label="Resource details"></section>
+    </main>
+</body>
+</html>

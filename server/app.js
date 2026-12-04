@@ -1,96 +1,77 @@
-// Campus Pulse server: Express + MySQL (as in Lab 10) with server-side sessions
-// (as in the class sessions demo). Start it with:  npm start
-//
-// Each feature lives in its own router file in server/routes/. This file mounts every
-// one of them that exists, so adding a feature never means editing app.js.
-require('dotenv').config({ quiet: true });
-const fs = require('node:fs');
-const path = require('node:path');
-const express = require('express');
-const session = require('express-session');
-const MySQLStore = require('express-mysql-session')(session);
-const pool = require('./db');
+require("dotenv").config({ quiet: true });
 
-const isProduction = process.env.NODE_ENV === 'production';
-if (isProduction && !process.env.SESSION_SECRET) {
-    throw new Error('SESSION_SECRET must be set in production.');
-}
+const { existsSync } = require("node:fs");
+const path = require("node:path");
+const express = require("express");
+const pool = require("./db");
+const session = require("express-session");
+const MySQLStore = require("express-mysql-session")(session);
+const { requireAuth, requireAdmin } = require("./middleware/auth");
+const { apiNotFound, errorHandler } = require("./middleware/errors");
+const accountsDirectoryRouter = require("./routes/accounts-directory");
+
+const isProduction = process.env.NODE_ENV === "production";
+if (!process.env.SESSION_SECRET) throw new Error("SESSION_SECRET is missing");
 
 const app = express();
-if (isProduction) app.set('trust proxy', 1); // the host's HTTPS proxy sits in front of the app
+app.disable("x-powered-by");
+if (process.env.TRUST_PROXY) {
+    app.set("trust proxy", process.env.TRUST_PROXY);
+} else if (isProduction) {
+    app.set("trust proxy", 1);
+}
 
-app.use(express.json());
-app.use(express.urlencoded({ extended: false }));
-
-// Sessions live in the MySQL "sessions" table: the default MemoryStore loses every
-// session on restart and is not for production (sessions slides).
-const sessionStore = new MySQLStore({
-    host: process.env.DB_HOST || 'localhost',
-    port: Number(process.env.DB_PORT || 3306),
-    user: process.env.DB_USER || 'root',
-    password: process.env.DB_PASSWORD || '',
-    database: process.env.DB_NAME || 'campus_pulse',
-    ssl: process.env.DB_SSL_CA ? { ca: fs.readFileSync(process.env.DB_SSL_CA) } : undefined,
-    createDatabaseTable: false // schema.sql creates it
+app.get("/api/ping", (req, res) => res.json({ ok: true }));
+app.get("/api/health", async (req, res) => {
+    try {
+        await pool.query("SELECT 1");
+        res.json({ ok: true });
+    } catch (err) {
+        console.error("MySQL health check failed:", err.code);
+        res.status(503).json({ error: "Database unavailable" });
+    }
 });
 
-app.use(session({
-    name: 'sessionId',
-    secret: process.env.SESSION_SECRET || 'local-demo-secret-not-for-production',
-    store: sessionStore,
+app.use("/api", express.json({ limit: "16kb" }));
+app.use("/api", express.urlencoded({ extended: false, limit: "16kb" }));
+app.use("/api", session({
+    name: "sessionId",
+    secret: process.env.SESSION_SECRET,
+    store: new MySQLStore({ createDatabaseTable: false }, pool),
     resave: false,
     saveUninitialized: false,
     cookie: {
         httpOnly: true,
-        sameSite: 'lax',
-        secure: isProduction, // HTTPS only once deployed
+        sameSite: "lax",
+        secure: isProduction,
         maxAge: 30 * 60 * 1000
     }
 }));
 
-app.use(express.static(path.join(__dirname, '..', 'public')));
+app.post("/api/resources/:id/reports", requireAuth);
+app.use("/api/admin", requireAdmin);
+app.use("/api", accountsDirectoryRouter);
 
-app.get('/api/health', async (req, res, next) => {
-    try {
-        await pool.query('SELECT 1');
-        res.json({ ok: true });
-    } catch (err) {
-        next(err);
-    }
-});
-
-// One router per feature; a file that does not exist yet is simply skipped.
-const FEATURE_ROUTERS = [
-    'auth', 'resources',                          // Ali
-    'reports', 'resource-details',                // Mohamad
-    'votes', 'dashboard', 'recommendations',      // Ahmed
-    'admin', 'buildings'                          // Attar
+// Each teammate router defines paths relative to /api.
+const featureRouters = [
+    "reports", "resource-details",
+    "votes", "dashboard", "recommendations",
+    "admin", "buildings"
 ];
-for (const name of FEATURE_ROUTERS) {
-    const file = path.join(__dirname, 'routes', name + '.js');
-    if (fs.existsSync(file)) app.use('/api', require(file));
+if (!isProduction) featureRouters.push("dev");
+
+for (const name of featureRouters) {
+    const file = path.join(__dirname, "routes", name + ".js");
+    if (existsSync(file)) app.use("/api", require(file));
 }
 
-// Development-only sign-in, never mounted in production. Delete routes/dev.js before submitting.
-if (!isProduction && fs.existsSync(path.join(__dirname, 'routes', 'dev.js'))) {
-    app.use('/api', require('./routes/dev'));
-}
-
-// Unknown API routes answer in JSON, like every other API response.
-app.use('/api', (req, res) => {
-    res.status(404).json({ error: 'Not found.' });
+app.use("/api", apiNotFound);
+app.get("/directory.html", (req, res) => {
+    const query = req.originalUrl.indexOf("?");
+    res.redirect(query === -1 ? "/" : "/" + req.originalUrl.slice(query));
 });
+app.use(express.static(path.join(__dirname, "..", "public")));
+app.use(errorHandler);
 
-// Errors: a broken JSON body is the client's mistake (400); anything else is ours (500).
-app.use((err, req, res, next) => {
-    if (err.type === 'entity.parse.failed') {
-        return res.status(400).json({ error: 'The request body is not valid JSON.' });
-    }
-    console.error(err);
-    res.status(500).json({ error: 'Something went wrong on the server.' });
-});
-
-const PORT = Number(process.env.PORT) || 3000;
-app.listen(PORT, () => {
-    console.log(`Campus Pulse running at http://localhost:${PORT}`);
-});
+const port = Number(process.env.PORT || 3000);
+const server = app.listen(port, () => console.log("Server running on port", server.address().port));

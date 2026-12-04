@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sign in | CampusPulse</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <script type="module" src="/js/ui.js"></script>
+    <script type="module" src="/account.js"></script>
+</head>
+<body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="site-header"></header>
+    <main id="content">
+        <section class="panel account">
+            <h1>Sign in</h1>
+            <form class="stack" method="post" data-auth="login">
+                <label>Username <input name="username" autocomplete="username" maxlength="30" pattern="[A-Za-z0-9_]+" required></label>
+                <label>Password <input type="password" name="password" aria-describedby="password-error" autocomplete="current-password" maxlength="128" required></label>
+                <p class="feedback" id="password-error" role="status" hidden></p>
+                <button>Sign in</button>
+                <p class="feedback" role="status" hidden></p>
+            </form>
+            <p><a href="/register.html">Create an account</a></p>
+        </section>
+    </main>
+</body>
+</html>

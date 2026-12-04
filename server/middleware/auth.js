@@ -1,23 +1,29 @@
-// Access checks shared by every feature (spec 2, 10). Signing in stores the user's
-// id and role in the session (req.session.userId, req.session.role).
+const pool = require("../db");
+const { HttpError } = require("./errors");
 
-// Signed-in users only: visitors get 401 so the page can send them to sign in.
+async function loadUser(req, res, next) {
+    if (req.session?.userId && !res.locals.user) {
+        const [[user]] = await pool.execute(
+            "SELECT id, username, role FROM users WHERE id = ?",
+            [req.session.userId]
+        );
+        res.locals.user = user;
+    }
+    next();
+}
+
 function requireAuth(req, res, next) {
-    if (!req.session || !req.session.userId) {
-        return res.status(401).json({ error: 'Please sign in first.' });
-    }
-    next();
+    return loadUser(req, res, () => {
+        if (!res.locals.user) throw new HttpError(401, "Sign in required");
+        next();
+    });
 }
 
-// Administrators only: the role is checked on the server, never trusted from the page.
 function requireAdmin(req, res, next) {
-    if (!req.session || !req.session.userId) {
-        return res.status(401).json({ error: 'Please sign in first.' });
-    }
-    if (req.session.role !== 'admin') {
-        return res.status(403).json({ error: 'Administrators only.' });
-    }
-    next();
+    return requireAuth(req, res, () => {
+        if (res.locals.user.role !== "admin") throw new HttpError(403, "Admin access required");
+        next();
+    });
 }
 
-module.exports = { requireAuth, requireAdmin };
+module.exports = { loadUser, requireAuth, requireAdmin };
