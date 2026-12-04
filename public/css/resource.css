@@ -99,3 +99,144 @@
 .report-message.error {
   color: #b42318;
 }
+/* Push 3: details, estimated status and report history. */
+.card h2 {
+  margin: 0 0 12px;
+  font-size: 1.25em;
+}
+
+.resource-meta,
+.page-message,
+.history-note,
+.history-meta,
+.history-empty,
+.vote-mine {
+  color: #5d6475;
+}
+
+.resource-meta {
+  margin-top: -8px;
+}
+
+.status-label {
+  font-size: 1.8em;
+  font-weight: 700;
+  margin: 0 0 4px;
+}
+
+.status-label.good { color: #12773a; }
+.status-label.neutral { color: #8a4d00; }
+.status-label.bad { color: #b42318; }
+.status-label.unknown { color: #5d6475; }
+
+.status-summary {
+  margin: 0 0 8px;
+}
+
+.breakdown-row {
+  display: grid;
+  grid-template-columns: 9em 1fr 3em;
+  align-items: center;
+  gap: 8px;
+  margin: 4px 0;
+  font-size: 0.9em;
+}
+
+.breakdown-bar {
+  height: 8px;
+  border-radius: 4px;
+  background: #eef0f4;
+  overflow: hidden;
+}
+
+.breakdown-bar span {
+  display: block;
+  height: 100%;
+  background: #2f6fdb;
+}
+
+.breakdown-value {
+  text-align: right;
+}
+
+.resource-facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 4px 16px;
+  margin: 0;
+}
+
+.resource-facts dt {
+  font-weight: 600;
+}
+
+.resource-facts dd {
+  margin: 0;
+}
+
+.history-note {
+  margin: -4px 0 12px;
+  font-size: 0.9em;
+}
+
+.history-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.history-item {
+  border-top: 1px solid #e2e5eb;
+  padding: 12px 0;
+}
+
+.history-item:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.history-item.expired .history-top,
+.history-item.expired .history-comment {
+  opacity: 0.6;
+}
+
+.history-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.condition-chip {
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.9em;
+  font-weight: 600;
+}
+
+.condition-chip.good { background: #e3f6e9; color: #12773a; }
+.condition-chip.neutral { background: #fdf1dc; color: #8a4d00; }
+.condition-chip.bad { background: #fde8e6; color: #b42318; }
+.condition-chip.unknown { background: #eef0f4; color: #5d6475; }
+
+.history-meta {
+  font-size: 0.9em;
+}
+
+.expired-tag {
+  padding: 1px 6px;
+  border: 1px solid #c9ced8;
+  border-radius: 4px;
+  font-size: 0.8em;
+}
+
+.history-comment {
+  margin: 6px 0 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.vote-mine {
+  margin-top: 8px;
+  font-size: 0.9em;
+}
